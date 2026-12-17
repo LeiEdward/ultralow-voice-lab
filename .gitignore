@@ -1,0 +1,30 @@
+# Python
+backend/.venv/
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Local private agent rules and launch notes (excluded from Git)
+.agents/
+launch-kit/
+
+# Secrets, local env & editor clutter
+.env
+.env.*
+*.pem
+*.key
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

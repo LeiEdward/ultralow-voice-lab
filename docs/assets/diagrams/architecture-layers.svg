@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 516" width="1120" height="516" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">UltraLow Voice Three-Layer Architecture</title>
+  <desc id="archDesc">System diagram showing Layer 1 Zero-Signal Nearby Mesh and Walkie-Talkie, Layer 2 2.88 kbps Weak-Link End-to-End Encrypted Relay Pipeline, and Layer 3 MIT Open-Source Research Lab and Offline Emergency Number Dataset.</desc>
+  <defs>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070C15"/>
+      <stop offset="100%" stop-color="#0B1322"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#22D3EE"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="1116" height="512" rx="20" fill="url(#archBg)" stroke="#1E2E46" stroke-width="2"/>
+
+  <!-- Top Header -->
+  <text x="36" y="42" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.3">Three-Layer Off-Grid &amp; Weak-Link Architecture</text>
+  <text x="36" y="64" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5">Seamless degradation from 1-bar cellular calling down to zero-signal Bluetooth relay and offline GNSS rescue.</text>
+
+  <!-- LAYER 1: ZERO-SIGNAL NEARBY -->
+  <rect x="36" y="84" width="1048" height="126" rx="16" fill="#0A1B1C" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.3"/>
+  <rect x="54" y="98" width="186" height="22" rx="11" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.45"/>
+  <text x="147" y="113" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">LAYER 1 · ZERO SIGNAL</text>
+  <text x="252" y="113" fill="#D1FAE5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Router-Free Nearby Voice, Team PTT &amp; Pocket Store-Carry-Forward (Free · 0 SIM · 0 Internet)</text>
+
+  <!-- L1 Cards (4 boxes: width 240, gap 16, start x=54 -> 54 + 240*4 + 16*3 = 1062) -->
+  <rect x="54" y="130" width="240" height="66" rx="11" fill="#0E2528" stroke="#14534E" stroke-width="1"/>
+  <text x="68" y="153" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Nearby Direct Calls</text>
+  <text x="68" y="172" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Phone-to-phone Bluetooth &amp;</text>
+  <text x="68" y="187" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">direct local wireless link</text>
+
+  <rect x="310" y="130" width="240" height="66" rx="11" fill="#0E2528" stroke="#14534E" stroke-width="1"/>
+  <text x="324" y="153" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Team Walkie-Talkie PTT</text>
+  <text x="324" y="172" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">2–8 teammates on shared</text>
+  <text x="324" y="187" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">PBKDF2-derived encrypted channel</text>
+
+  <rect x="566" y="130" width="240" height="66" rx="11" fill="#0E2528" stroke="#14534E" stroke-width="1"/>
+  <text x="580" y="153" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Lock-Screen BLE Drops</text>
+  <text x="580" y="172" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">15s E2EE voice (&lt; 4 KB) hops</text>
+  <text x="580" y="187" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">across passing locked phones</text>
+
+  <rect x="822" y="130" width="244" height="66" rx="11" fill="#0E2528" stroke="#14534E" stroke-width="1"/>
+  <text x="836" y="153" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Offline GNSS &amp; Watch SOS</text>
+  <text x="836" y="172" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Raw GPS lat/lon, altitude &amp;</text>
+  <text x="836" y="187" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">battery + auto country rescue</text>
+
+  <!-- LAYER 2: 2.88 KBPS WEAK-LINK PIPELINE -->
+  <rect x="36" y="226" width="1048" height="134" rx="16" fill="#0A1628" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.3"/>
+  <rect x="54" y="240" width="222" height="22" rx="11" fill="#22D3EE" fill-opacity="0.16" stroke="#22D3EE" stroke-opacity="0.45"/>
+  <text x="165" y="255" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">LAYER 2 · 2.88 KBPS LINK</text>
+  <text x="288" y="255" fill="#E0F2FE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">End-to-End Encrypted Weak-Network Pipeline (&lt; 3 MB/hr · Survives 23.5% Burst Loss)</text>
+
+  <!-- Pipeline 5 boxes with arrows: 5*184 + 4*23 = 1012 (from x=54 to 1066) -->
+  <!-- Box 1 -->
+  <rect x="54" y="274" width="182" height="70" rx="11" fill="#0F2038" stroke="#1E3A5F" stroke-width="1"/>
+  <text x="145" y="297" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">1. CAPTURE</text>
+  <text x="145" y="316" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">On-Device C++17</text>
+  <text x="145" y="333" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">29.6 MB Neural Codec</text>
+
+  <line x1="236" y1="309" x2="257" y2="309" stroke="#22D3EE" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+
+  <!-- Box 2 -->
+  <rect x="261" y="274" width="182" height="70" rx="11" fill="#0F2038" stroke="#1E3A5F" stroke-width="1"/>
+  <text x="352" y="297" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">2. PACKETIZE</text>
+  <text x="352" y="316" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">RVQ + Redundancy</text>
+  <text x="352" y="333" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">2.88 kbps · In-Band FEC</text>
+
+  <line x1="443" y1="309" x2="464" y2="309" stroke="#22D3EE" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+
+  <!-- Box 3 -->
+  <rect x="468" y="274" width="182" height="70" rx="11" fill="#0F2038" stroke="#1E3A5F" stroke-width="1"/>
+  <text x="559" y="297" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">3. SEAL (E2EE)</text>
+  <text x="559" y="316" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">X25519 + ChaCha20</text>
+  <text x="559" y="333" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">60-Digit Safety Numbers</text>
+
+  <line x1="650" y1="309" x2="671" y2="309" stroke="#22D3EE" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+
+  <!-- Box 4 -->
+  <rect x="675" y="274" width="182" height="70" rx="11" fill="#0F2038" stroke="#1E3A5F" stroke-width="1"/>
+  <text x="766" y="297" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">4. TRANSPORT</text>
+  <text x="766" y="316" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Blind UDP Relay</text>
+  <text x="766" y="333" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Zero Logs · App Attest</text>
+
+  <line x1="857" y1="309" x2="878" y2="309" stroke="#22D3EE" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+
+  <!-- Box 5 -->
+  <rect x="882" y="274" width="184" height="70" rx="11" fill="#0F2038" stroke="#1E3A5F" stroke-width="1"/>
+  <text x="974" y="297" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">5. WAKE &amp; DECODE</text>
+  <text x="974" y="316" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">PushKit + CallKit</text>
+  <text x="974" y="333" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Lock-Screen Native Ring</text>
+
+  <!-- LAYER 3: OPEN-SOURCE LAB & DATASETS (MIT) -->
+  <rect x="36" y="376" width="1048" height="114" rx="16" fill="#101525" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1.3"/>
+  <rect x="54" y="390" width="242" height="22" rx="11" fill="#6366F1" fill-opacity="0.18" stroke="#818CF8" stroke-opacity="0.5"/>
+  <text x="175" y="405" text-anchor="middle" fill="#C7D2FE" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">LAYER 3 · OPEN SOURCE (MIT)</text>
+  <text x="308" y="405" fill="#E0E7FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Included Directly in This Repository: Clone, Benchmark, and Reuse Today</text>
+
+  <!-- 3 boxes: width 326, gap 17 -> 54 + 326*3 + 34 = 1066 -->
+  <rect x="54" y="422" width="326" height="54" rx="10" fill="#171E34" stroke="#312E81" stroke-width="1"/>
+  <text x="70" y="443" fill="#E0E7FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">backend/ + frontend/</text>
+  <text x="70" y="462" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Local A/B lab: Mimi RVQ vs Opus 16k vs G.711</text>
+
+  <rect x="397" y="422" width="326" height="54" rx="10" fill="#171E34" stroke="#312E81" stroke-width="1"/>
+  <text x="413" y="443" fill="#E0E7FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">backend/channel_sim.py</text>
+  <text x="413" y="462" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Burst loss &amp; 920 MHz LoRa SF9/SF10 FHSS checks</text>
+
+  <rect x="740" y="422" width="326" height="54" rx="10" fill="#171E34" stroke="#312E81" stroke-width="1"/>
+  <text x="756" y="443" fill="#E0E7FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">datasets/offline-emergency-numbers/</text>
+  <text x="756" y="462" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">16 regions + INTL polygons · Python &amp; TS</text>
+</svg>
