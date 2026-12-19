@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UltraLow Voice | Encrypted Voice Calls Without Telecom Carriers or Internet</title>
+    <meta
+      name="description"
+      content="Encrypted voice calls without a SIM or router. Try the 2.88 kbps weak-link lab sample, nearby calls and live translation in the UltraLow Call TestFlight beta."
+    />
+    <style>
+      :root {
+        --bg: #080c12;
+        --panel: #0f1622;
+        --input: #0a1019;
+        --border: #1e2c42;
+        --border-hi: #2d4263;
+        --text: #edf3fb;
+        --sub: #9fb2cc;
+        --muted: #6e83a1;
+        --cyan: #22d3ee;
+        --green: #10b981;
+        --rose: #f43f5e;
+        --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans TC', 'Noto Sans SC', sans-serif;
+        --font-mono: 'SF Mono', ui-monospace, Menlo, monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--cyan); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 18px 64px; }
+
+      .cta-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(34, 211, 238, 0.11), rgba(16, 185, 129, 0.11));
+        border: 1px solid rgba(34, 211, 238, 0.35);
+        margin-bottom: 22px;
+      }
+      .cta-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .cta-badge {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.18);
+        color: #6ee7b7;
+        border: 1px solid rgba(16, 185, 129, 0.4);
+      }
+      .cta-text { font-size: 14px; font-weight: 600; color: var(--text); }
+      .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 9px 16px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #0891b2, #059669);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .cta-btn:hover { text-decoration: none; opacity: 0.92; }
+
+      .hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 24px;
+      }
+      .hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(28px, 4vw, 38px);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      .hero p {
+        margin: 0;
+        color: var(--sub);
+        max-width: 680px;
+        font-size: 16px;
+      }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .pill-btn {
+        padding: 8px 13px;
+        border-radius: 10px;
+        border: 1px solid var(--border-hi);
+        background: var(--panel);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill-btn.active {
+        border-color: var(--cyan);
+        background: rgba(34, 211, 238, 0.14);
+        color: var(--cyan);
+      }
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .stat-card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 15px 16px;
+      }
+      .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+      .stat-val { font-size: 20px; font-weight: 700; margin-top: 4px; line-height: 1.25; }
+      .stat-sub { font-size: 13px; color: var(--sub); margin-top: 4px; }
+      .green { color: var(--green); }
+      .cyan { color: var(--cyan); }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 22px;
+      }
+      .panel.highlight {
+        border-color: rgba(16, 185, 129, 0.45);
+        background: linear-gradient(180deg, rgba(16, 185, 129, 0.05), var(--panel) 120px);
+      }
+      .panel-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .panel-head h2 { margin: 0; font-size: 20px; line-height: 1.3; }
+      .panel-sub { font-size: 13px; color: var(--sub); }
+
+      .video-shell {
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #05070b;
+        border: 1px solid var(--border);
+      }
+      .video-shell video { width: 100%; display: block; max-height: 540px; }
+
+      .scenario-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .desc-box {
+        padding: 11px 14px;
+        border-radius: 10px;
+        background: var(--input);
+        border: 1px solid var(--border);
+        font-size: 14px;
+        color: var(--sub);
+        margin-bottom: 16px;
+      }
+      .tracks {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 14px;
+      }
+      .track {
+        background: var(--input);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .track.bad { border-color: rgba(244, 63, 94, 0.5); }
+      .track.good {
+        border-color: rgba(16, 185, 129, 0.6);
+        background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--input));
+      }
+      .track-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+      .track-title { font-size: 15px; font-weight: 700; margin: 0; }
+      .badge {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--sub);
+        white-space: nowrap;
+      }
+      .badge.good { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; background: rgba(16, 185, 129, 0.14); }
+      .badge.bad { border-color: rgba(244, 63, 94, 0.5); color: #fda4af; background: rgba(244, 63, 94, 0.14); }
+      audio { width: 100%; height: 38px; }
+      .track-note { font-size: 13px; color: var(--sub); }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+      }
+      .shot-card {
+        background: var(--input);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        transition: transform 0.16s ease, border-color 0.16s ease;
+      }
+      .shot-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-hi);
+      }
+      .shot-card img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .info-card {
+        background: var(--input);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .card-tag { font-size: 12px; color: var(--cyan); font-weight: 700; letter-spacing: 0.02em; }
+      .info-card h3 { margin: 5px 0 6px; font-size: 16px; line-height: 1.35; }
+      .info-card p { margin: 0; font-size: 13.5px; color: var(--sub); }
+
+      .diagram-shell {
+        width: 100%;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #070c15;
+        border: 1px solid var(--border);
+        margin-bottom: 16px;
+      }
+      .diagram-shell img { width: 100%; height: auto; display: block; }
+      .oss-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+      }
+      .oss-card {
+        display: block;
+        background: var(--input);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+        color: var(--text);
+        transition: border-color 0.16s ease, transform 0.16s ease;
+      }
+      .oss-card:hover {
+        text-decoration: none;
+        border-color: var(--cyan);
+        transform: translateY(-2px);
+      }
+      .oss-card h3 { margin: 5px 0 6px; font-size: 16px; line-height: 1.35; color: var(--text); }
+      .oss-card p { margin: 0; font-size: 13.5px; color: var(--sub); }
+
+      footer {
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 18px;
+      }
+      footer a { color: var(--sub); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div id="top-cta" class="cta-banner" style="display: none;">
+        <div class="cta-left">
+          <span id="top-cta-badge" class="cta-badge"></span>
+          <span id="top-cta-text" class="cta-text"></span>
+        </div>
+        <a id="top-cta-btn" class="cta-btn" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+
+      <header class="hero">
+        <div>
+          <h1 id="hero-title">Encrypted Voice Calls Without Telecom Carriers or Internet</h1>
+          <p id="hero-sub">Talk nearby without a SIM, router or internet. Send encrypted voice drops for lock-screen relay, or place a Pro call on a weak connection. Open UltraLow Call on both iPhones and keep Wi-Fi and Bluetooth on. In the internal TestFlight beta for version 1.2, tap a nearby name to call. The other person can answer or decline.</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" id="lang-en" class="pill-btn active">English</button>
+          <button type="button" id="lang-zh" class="pill-btn">繁體中文</button>
+          <button type="button" id="lang-zh-cn" class="pill-btn">简体中文</button>
+          <a id="github-link" class="pill-btn" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </header>
+
+      <section id="highlights-row" class="stats-row" aria-label="Product highlights"></section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="video-heading">25-Second Sound-On Comparison</h2>
+          <span class="panel-sub" id="video-meta">Listen for the street address and phone number in each recording.</span>
+        </div>
+        <div class="video-shell">
+          <video id="demo-video" controls preload="metadata" playsinline></video>
+        </div>
+      </section>
+
+      <section id="sdk-bench" class="panel highlight">
+        <div class="panel-head">
+          <h2 id="sdk-heading">Listen to Real Voice Comparisons (No Install Needed)</h2>
+          <span class="panel-sub" id="sdk-meta">Compare original speech, Opus and encrypted on-device output. The lab recordings use the earlier 29.6 MB engine and predate version 1.2.</span>
+        </div>
+        <div id="sdk-tabs" class="scenario-tabs"></div>
+        <div id="sdk-desc" class="desc-box"></div>
+        <div id="sdk-tracks-grid" class="tracks"></div>
+      </section>
+
+      <section id="architecture" class="panel">
+        <div class="panel-head">
+          <h2 id="arch-heading">Three-Layer Architecture &amp; MIT Open-Source Assets</h2>
+          <span class="panel-sub" id="arch-meta">Original benchmark diagram. Clone the weak-network RF speech lab or embed our 16-region + INTL offline emergency polygons</span>
+        </div>
+        <div class="diagram-shell">
+          <img src="./assets/diagrams/architecture-layers.svg" alt="UltraLow Voice three-layer off-grid and weak-link architecture diagram" loading="lazy" />
+        </div>
+        <div id="oss-grid" class="oss-links"></div>
+      </section>
+
+      <section id="app-preview" class="panel">
+        <div class="panel-head">
+          <h2 id="preview-heading">UltraLow Call · TestFlight 1.2</h2>
+          <span class="panel-sub" id="preview-meta">We translated these previews into English. Version 1.2 uses Traditional Chinese. The names, dialogue and captions are examples.</span>
+        </div>
+        <div id="preview-grid" class="gallery-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="guide-heading">Try a nearby call</h2>
+        </div>
+        <div id="guide-grid" class="card-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="usecases-heading">Where UltraLow Voice Wins</h2>
+        </div>
+        <div id="usecases-grid" class="card-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="roadmap-heading">Product Roadmap</h2>
+          <a class="pill-btn" href="https://github.com/LeiEdward/ultralow-voice-lab/blob/main/ROADMAP.md">ROADMAP.md</a>
+        </div>
+        <div id="roadmap-grid" class="card-grid"></div>
+      </section>
+
+      <div id="bottom-cta" class="cta-banner" style="display: none;">
+        <div class="cta-left">
+          <span id="bottom-cta-badge" class="cta-badge"></span>
+          <span id="bottom-cta-text" class="cta-text"></span>
+        </div>
+        <a id="bottom-cta-btn" class="cta-btn" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+
+      <footer>
+        <a href="./privacy.html" id="foot-privacy">Privacy Policy</a>
+        <a href="./terms.html" id="foot-terms">Terms of Use</a>
+        <a href="./support.html" id="foot-support">Support</a>
+        <a href="https://github.com/LeiEdward/ultralow-voice-lab/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer" id="foot-notices">Third-Party Notices</a>
+      </footer>
+    </div>
+
+    <script src="./cta-config.js"></script>
+    <script>
+      (function () {
+        const AUDIO_SCENARIOS = [
+          {
+            tab: {
+              en: 'Severe Weak Signal (23.5% Loss)',
+              zh: '弱網高丟包實測（23.5% 丟包）',
+              zhCn: '弱网高丢包实测（23.5% 丢包）',
+            },
+            desc: {
+              en: 'Listen for the same address and phone number. Compare the Opus example with the 2.88 kbps UltraLow lab sample.',
+              zh: '聽同一句話，看看 Opus 範例和 UltraLow 2.88 kbps 試聽檔各自保留了哪些地址和電話號碼。',
+              zhCn: '听同一句话，看看 Opus 样例和 UltraLow 2.88 kbps 试听文件各自保留了哪些地址和电话号码。',
+            },
+            tracks: [
+              {
+                title: { en: '1. Original Speech', zh: '1. 原始清晰人聲', zhCn: '1. 原始清晰人声' },
+                badge: { en: 'Reference', zh: '原始錄音', zhCn: '原始录音' },
+                style: '',
+                file: 'assets/zh_original.wav',
+                note: { en: 'Uncompressed reference recording (10.6 s)', zh: '未壓縮參考原音（10.6 秒）', zhCn: '未压缩参考原音（10.6 秒）' },
+              },
+              {
+                title: { en: '2. Opus', zh: '2. Opus', zhCn: '2. Opus' },
+                badge: { en: 'Opus 16k', zh: 'Opus 16k', zhCn: 'Opus 16k' },
+                style: 'bad',
+                file: 'assets/zh_baseline_opus16k.wav',
+                note: { en: 'Opus sample on a constrained link', zh: '限制頻寬時的 Opus 試聽檔', zhCn: '限制带宽时的 Opus 试听文件' },
+              },
+              {
+                title: { en: '3. UltraLow Encrypted Voice', zh: '3. UltraLow 端對端加密通話', zhCn: '3. UltraLow 端对端加密通话' },
+                badge: { en: '2.88 kbps', zh: '2.88 kbps', zhCn: '2.88 kbps' },
+                style: 'good',
+                file: 'assets/sdk_udp_e2ee_lite_29m_loss23.wav',
+                note: { en: 'End-to-end encrypted real-time transmission under 23.5% burst loss', zh: '23.5% 嚴重丟包下的即時端對端加密實測輸出', zhCn: '23.5% 严重丢包下的实时端对端加密实测输出' },
+              },
+            ],
+          },
+          {
+            tab: {
+              en: 'Mandarin Clarity Sample',
+              zh: '中文人聲清晰度試聽',
+              zhCn: '中文人声清晰度试听',
+            },
+            desc: {
+              en: 'Hear natural Mandarin speech compressed on-device by our compact mobile voice engine (under 30 MB, zero cloud processing).',
+              zh: '於手機本機即時壓縮還原的中文自然人聲（裝置端引擎不到 30 MB，不送雲端處理）。',
+              zhCn: '在手机本地实时压缩还原的中文自然人声（端侧引擎不足 30 MB，不送云端处理）。',
+            },
+            tracks: [
+              {
+                title: { en: '1. Original Speech', zh: '1. 原始清晰人聲', zhCn: '1. 原始清晰人声' },
+                badge: { en: 'Original', zh: '原音', zhCn: '原音' },
+                style: '',
+                file: 'assets/sdk_aishell3_zh_orig.wav',
+                note: { en: 'Studio Mandarin voice sample', zh: '中文真實人聲原檔', zhCn: '中文真实人声原档' },
+              },
+              {
+                title: { en: '2. UltraLow On-Device Output', zh: '2. UltraLow 裝置端語音引擎輸出', zhCn: '2. UltraLow 端侧语音引擎输出' },
+                badge: { en: 'Under 30 MB Engine', zh: '不到 30 MB 裝置端引擎', zhCn: '不足 30 MB 端侧引擎' },
+                style: 'good',
+                file: 'assets/sdk_aishell3_zh_lite_29m.wav',
+                note: { en: 'Natural tone and clear articulation at ultra-low bandwidth', zh: '低流量下保留自然語氣與清晰咬字', zhCn: '低流量下保留自然语气与清晰咬字' },
+              },
+            ],
+          },
+          {
+            tab: {
+              en: 'English Clarity Sample',
+              zh: '英文人聲清晰度試聽',
+              zhCn: '英文人声清晰度试听',
+            },
+            desc: {
+              en: 'Hear natural English speech processed on-device with no cloud server required.',
+              zh: '本機離線處理的英文真實人聲對比，跨語言同樣維持清晰自然。',
+              zhCn: '本地离线处理的英文真实人声对比，跨语种同样保持清晰自然。',
+            },
+            tracks: [
+              {
+                title: { en: '1. Original Speech', zh: '1. 原始清晰人聲', zhCn: '1. 原始清晰人声' },
+                badge: { en: 'Original', zh: '原音', zhCn: '原音' },
+                style: '',
+                file: 'assets/sdk_libritts_en_orig.wav',
+                note: { en: 'Studio English voice sample', zh: '英文真實人聲原檔', zhCn: '英文真实人声原档' },
+              },
+              {
+                title: { en: '2. UltraLow On-Device Output', zh: '2. UltraLow 裝置端語音引擎輸出', zhCn: '2. UltraLow 端侧语音引擎输出' },
+                badge: { en: 'Under 30 MB Engine', zh: '不到 30 MB 裝置端引擎', zhCn: '不足 30 MB 端侧引擎' },
+                style: 'good',
+                file: 'assets/sdk_libritts_en_lite_29m.wav',
+                note: { en: 'Crisp on-device voice output built for weak networks', zh: '低頻寬裝置端語音輸出，適用弱網與離線情境', zhCn: '低带宽端侧语音输出，适用弱网与离线场景' },
+              },
+            ],
+          },
+        ];
+
+        const COPY = {
+          en: {
+            htmlLang: 'en',
+            heroTitle: 'Encrypted Voice Calls Without Telecom Carriers or Internet',
+            heroSub:
+              'Talk nearby without a SIM, router or internet. Send encrypted voice drops for lock-screen relay, or place a Pro call on a weak connection. Open UltraLow Call on both iPhones and keep Wi-Fi and Bluetooth on. In the internal TestFlight beta for version 1.2, tap a nearby name to call. The other person can answer or decline.',
+            highlights: [
+              ['ZERO CARRIER LOCK-IN', 'No SIM · No Account', 'No phone number required. Contacts-only calling by default.', 'green'],
+              ['EARLIER 2.88 kbps TEST', '< 3 MB / Hour', 'About 35 hours per 100 MB in the original two-way benchmark. Usage varies with mode and network.', 'cyan'],
+              ['WEAK-LINK RESILIENCE', '23.5% burst loss', 'Check the address and phone number in the original test.', 'green'],
+              ['ON-DEVICE PRIVACY', 'End-to-End Encrypted', 'Compare 60-digit Safety Numbers. The original lab engine was 29.6 MB.', 'cyan'],
+              ['APP STORE', 'UltraLow Call 1.1', 'Free nearby voice calls on iPhone', 'green'],
+              ['TESTFLIGHT · 1.2', 'Tap to call', 'Try the new nearby flow on iOS 15.1 or later', 'cyan'],
+              ['BETA · iOS 18+', 'Live translation', 'Download supported languages before going offline', 'green'],
+              ['CALL AUDIO · 1.2', 'Up to 16 layers', 'Compatible peers can use 16 layers with predictive compression retained.', 'cyan'],
+            ],
+            videoHeading: '25-Second Sound-On Comparison',
+            videoMeta: 'Listen for the street address and phone number in each recording.',
+            sdkHeading: 'Listen to Real Voice Comparisons (No Install Needed)',
+            sdkMeta: 'Compare original speech, Opus and encrypted on-device output. The lab recordings use the earlier 29.6 MB engine and predate version 1.2.',
+            archHeading: 'Three-Layer Architecture & MIT Open-Source Assets',
+            archMeta: 'Original benchmark diagram. Clone the weak-network RF speech lab or embed our 16-region + INTL offline emergency polygons',
+            ossAssets: [
+              ['MIT · PYTHON + REACT', 'Weak-Network & 920 MHz RF Lab', 'Run local A/B comparisons (Mimi RVQ vs Opus 16k vs G.711) with burst fading and NCC LP0002 FHSS dwell checks.', 'https://github.com/LeiEdward/ultralow-voice-lab#run-the-lab'],
+              ['MIT · JSON + PYTHON + TS', 'Offline Emergency Numbers Dataset (16 Regions + INTL)', 'Zero-API WGS84 country polygons and mountain rescue hotlines with zero-dependency Python & TypeScript resolvers.', 'https://github.com/LeiEdward/ultralow-voice-lab/tree/main/datasets/offline-emergency-numbers'],
+            ],
+            previewHeading: 'UltraLow Call · TestFlight 1.2',
+            previewMeta: 'We translated these previews into English. Version 1.2 uses Traditional Chinese. The names, dialogue and captions are examples.',
+            shots: [
+              ['assets/screenshots/v1.2-en/01-nearby.jpg', 'Nearby people in the Offline tab'],
+              ['assets/screenshots/v1.2-en/02-live-translation.jpg', 'Call with example translated captions'],
+              ['assets/screenshots/v1.2-en/03-incoming.jpg', 'Incoming nearby call with answer and decline controls'],
+              ['assets/screenshots/v1.2-en/04-team.jpg', 'Team push-to-talk'],
+            ],
+            useCasesHeading: 'Where UltraLow Voice Wins',
+            useCases: [
+              ['DISASTER & BLACKOUT', 'Stay Connected When Towers Fail', 'Coordinate with nearby phones by voice during earthquakes, typhoons, and power outages even when cellular and Wi-Fi networks go down.'],
+              ['OFF-GRID OUTDOORS', 'Hiking, Trails & Maritime', 'Talk nearby without SIM cards or routers, and carry encrypted 15-second offline voice drops across passing phones while locked.'],
+              ['WEAK-SIGNAL ZONES', 'Elevators, Basements & Roaming', 'Try Pro calls on throttled travel data, slow hotel Wi-Fi, in garages and crowded venues. Lock-screen calls need a working connection.'],
+              ['HARDWARE PARTNER TRACK', 'Dedicated Off-Grid Companion Hardware', 'Long-range companion hardware architecture finalized for OEMs, silicon vendors, and sponsorship partners under NDA.'],
+            ],
+            guideHeading: 'Try a nearby call',
+            roadmapHeading: 'Product Roadmap',
+            videoSrc: 'assets/demo-en-global.mp4',
+            ghBtn: 'GitHub Repo',
+            footer: ['Privacy Policy', 'Terms of Use', 'Support', 'Third-Party Notices'],
+            guide: [
+              ['BEFORE YOU GO OFFLINE', 'Set up both phones', 'Complete activation and allow the app to use the microphone, local network and Bluetooth.'],
+              ['1.2', 'Tap a nearby name', 'Open the Offline tab on both phones. If the other phone is on Bluetooth standby, the recipient can open the notification to answer.'],
+              ['1.2', 'Listen on both ends', 'Switch from the receiver to speakerphone. If you lose sound, check the level meters and look for a message after four seconds.'],
+              ['1.2 · iOS 18+', 'Read translated captions', 'Ask the other person first. Keep the app open and choose a supported language pair. For spoken translations, turn on readout with the receiver or headphones.'],
+            ],
+            roadmap: [
+              ['LIVE · APP STORE', 'iOS App v1.1', 'Free nearby calls and Pro six-digit cross-network calling with Obsidian dark dialpad UI, native PushKit + CallKit lock-screen ringing, contacts-only anti-spam, offline voice drops, and hardware-attested relay protection.'],
+              ['TESTFLIGHT · v1.2', 'Field, Audio & Apple Watch Pack', 'Preferred 48 kHz hands-free audio & call DSP upgrade, optional offline GPS + altitude + battery drops, 159-byte X25519 delivery receipts + history & cancel-pending, bidirectional notifications, hardened background Bluetooth nearby discovery, team walkie-talkie with leader knock-to-join, Pro reserved numbers & cloud bridge, and Apple Watch offline number lookup.'],
+              ['TESTFLIGHT · 1.2', 'Calls and translation', 'Try ringback, audio recovery and live translation. The beta keeps predictive compression and uses up to 16 layers on compatible phones.'],
+              ['NEXT · GOOGLE PLAY', 'Android Cross-Platform', 'com.ultralowvoice.call registered on Google Play Console; full cross-platform Android app with iOS calling and offline relay interoperability next.'],
+              ['PARTNER TRACK (NDA)', 'Long-Range Companion Hardware', 'Dedicated off-grid and cross-border hardware prototyping and certification with OEM and sponsorship partners.'],
+            ],
+          },
+          zh: {
+            htmlLang: 'zh-Hant',
+            heroTitle: '不靠電信商、沒有網路也能講電話',
+            heroSub:
+              '停電斷網或登山無訊號時，免 SIM 卡也能附近通話、螢幕鎖定接力留言。有微弱網路時，Pro 可撥出端對端加密跨網通話。兩支 iPhone 都開啟 UltraLow Call，保持 Wi-Fi 和藍牙開啟。在 TestFlight 1.2 內部測試版，進入「無網」點對方的名字就能撥出，對方可接聽或拒接。',
+            highlights: [
+              ['免門號・隱私設定', '免 SIM 卡、免帳號', '不綁手機號碼，預設僅限聯絡人防騷擾', 'green'],
+              ['早期 2.88 kbps 測試', '每小時不到 3 MB', '原測試條件下 100 MB 約可雙向加密通話 35 小時，流量隨模式及網路而異', 'cyan'],
+              ['弱網實測', '23.5% 突發丟包', '試聽原始測試，核對語音中的地址與電話號碼', 'green'],
+              ['螢幕鎖定與離線', '原生來電與無網留言', '支援 PushKit + CallKit 螢幕鎖定響鈴與口袋接力轉傳留言', 'cyan'],
+              ['APP STORE', 'UltraLow Call 1.1', '附近的 iPhone 可免費通話', 'green'],
+              ['TESTFLIGHT · 1.2', '點名字就撥出', '用 iOS 15.1 以上裝置測試附近通話', 'cyan'],
+              ['測試版 · iOS 18 以上', '即時翻譯', '斷網前先下載裝置支援的語言', 'green'],
+              ['通話音質 · 1.2', '最高 16 層編碼', '沿用預測式壓縮，依雙方裝置支援的模式調整', 'cyan'],
+            ],
+            videoHeading: '27 秒有聲實測對比影片',
+            videoMeta: '比較兩段錄音，試試能聽清楚多少地址和電話號碼。',
+            sdkHeading: '線上盲聽對比（免安裝播放）',
+            sdkMeta: '比較原始人聲、Opus 與 UltraLow 端對端加密輸出。試聽檔採用早期 29.6 MB 引擎，1.2 採用新版模型。',
+            archHeading: '三層系統架構與 MIT 開源資產',
+            archMeta: '圖為早期測試架構。直接複製弱網射頻實驗室，或將 16 個國家／地區＋國際 112 離線救難多邊形整合進你的專案',
+            ossAssets: [
+              ['MIT · PYTHON + REACT', '弱網與 920 MHz 射頻模擬實驗室', '本機實測 Mimi RVQ 對比 Opus 16k 與 G.711，內建突發衰落與 NCC LP0002 跳頻停留時間檢核。', 'https://github.com/LeiEdward/ultralow-voice-lab/blob/main/README.zh-TW.md'],
+              ['MIT · JSON + PYTHON + TS', '16 個地區＋國際 112 離線緊急救難資料集', '免連網 WGS84 國界多邊形與各國山難專線差異，附零相依 Python 與 TypeScript 解析器。', 'https://github.com/LeiEdward/ultralow-voice-lab/tree/main/datasets/offline-emergency-numbers'],
+            ],
+            previewHeading: 'UltraLow Call · TestFlight 1.2',
+            previewMeta: '下圖為英文示意圖，1.2 實際介面為繁體中文。姓名、對話與字幕均為示例。',
+            shots: [
+              ['assets/screenshots/v1.2-en/01-nearby.jpg', '「無網」裡的附近名單'],
+              ['assets/screenshots/v1.2-en/02-live-translation.jpg', '通話中的翻譯字幕示例'],
+              ['assets/screenshots/v1.2-en/03-incoming.jpg', '附近來電的接聽與拒接選項'],
+              ['assets/screenshots/v1.2-en/04-team.jpg', '小隊無網對講'],
+            ],
+            useCasesHeading: '最適合使用的真實情境',
+            useCases: [
+              ['救災與停電應急', '基地台斷網仍可語音聯繫', '地震、颱風與大規模停電導致手機沒訊號時，附近隊友間可用無網通話回報位置與平安。'],
+              ['戶外離線探險', '登山、海釣與偏遠場域', '沒網路、沒基地台的山林與海上免 SIM 卡附近即時通話，並支援 15 秒螢幕鎖定加密語音接力。'],
+              ['弱網死角與出國漫遊', '高鐵、地下室與限速網路', '慢速飯店 Wi-Fi 或限速漫遊可試用 Pro 弱網通話。支援螢幕鎖定來電響鈴，仍需網路連線。'],
+              ['專屬通訊硬體合作', '長距離離線與跨國伴隨設備', '專屬硬體規格已定案，開放硬體代工廠、晶片商與贊助夥伴於 NDA 下洽談原型合作。'],
+            ],
+            guideHeading: '附近通話怎麼測',
+            roadmapHeading: '產品發展路線',
+            videoSrc: 'assets/demo-zh-tw.mp4',
+            ghBtn: 'GitHub 專案',
+            footer: ['隱私權政策', '使用條款', '技術支援', '第三方開源聲明'],
+            guide: [
+              ['斷網前', '先設定兩支手機', '完成啟用，允許 App 使用麥克風、區域網路和藍牙。'],
+              ['1.2', '點附近的人', '兩邊都打開「無網」。若對方處於藍牙待機，請對方點通知開啟 App，再接聽來電。'],
+              ['1.2', '確認雙方都聽得見', '從聽筒切到擴音。聽不見時請看雙方的音量條，留意約四秒後是否出現提示。'],
+              ['1.2 · iOS 18 以上', '開啟翻譯字幕', '先取得對方同意，讓 App 留在前景並選擇支援的語言組合。擴音時只看字幕，使用聽筒或耳機時可開啟朗讀。'],
+            ],
+            roadmap: [
+              ['已上架 · App Store', 'iOS App v1.1', '附近通話免費，Pro 可撥出 6 碼跨網通話。深色原生撥號介面、PushKit + CallKit 螢幕鎖定來電響鈴、聯絡人防騷擾控制、無網附近即時通話與螢幕鎖定留言轉傳，以及硬體驗證防濫用加密中繼。'],
+              ['TestFlight · v1.2', '登山、音質與 Apple Watch 救援包', '免持通話優先使用 48 kHz 收音與通話音質升級、無網語音可選擇附上離線 GPS 座標／海拔／電量、加密已送達回執與留言紀錄（支援取消待傳送）、雙向 App 通知、背景藍牙搜尋附近的人強化、小隊對講＋小隊長核准、Pro 專屬保留號碼與雲端代轉，以及 Apple Watch 獨立查詢各地救難號碼。'],
+              ['TESTFLIGHT · 1.2', '通話與即時翻譯', '測試撥出回鈴音、音訊恢復與即時翻譯。沿用預測式壓縮，雙方裝置支援時最高可用 16 層編碼。'],
+              ['下一階段 · Google Play', 'Android 跨平台互通', '已完成 Google Play Console 商店建檔（com.ultralowvoice.call），下一步推出 Android 版實現雙平台互通。'],
+              ['廠商合作（NDA）', '專屬離線通訊硬體', '攜手硬體 OEM 與贊助夥伴推進長距離離線伴隨硬體量產與法規認證。'],
+            ],
+          },
+          zhCn: {
+            htmlLang: 'zh-Hans',
+            heroTitle: '不靠运营商、没有网络也能打电话',
+            heroSub:
+              '停电断网或登山无信号时，免 SIM 卡也能附近通话、锁屏接力留言。有微弱网络时，Pro 可拨出端到端加密跨网通话。两部 iPhone 都打开 UltraLow Call，保持 Wi-Fi 和蓝牙开启。在 TestFlight 1.2 内部测试版，进入「无网」点对方的名字就能拨出，对方可接听或拒接。',
+            highlights: [
+              ['免手机号・隐私设置', '免 SIM 卡、免账号', '不绑定手机号，默认仅限联系人防骚扰', 'green'],
+              ['早期 2.88 kbps 测试', '每小时不足 3 MB', '原测试条件下 100 MB 约可双向加密通话 35 小时，流量随模式及网络而异', 'cyan'],
+              ['弱网实测', '23.5% 突发丢包', '试听原始测试，核对语音中的地址与电话号码', 'green'],
+              ['锁屏与离线', '原生来电与无网留言', '支持 PushKit + CallKit 锁屏来电响铃与口袋接力转发留言', 'cyan'],
+              ['APP STORE', 'UltraLow Call 1.1', '附近的 iPhone 可免费通话', 'green'],
+              ['TESTFLIGHT · 1.2', '点名字就拨出', '使用 iOS 15.1 以上设备测试附近通话', 'cyan'],
+              ['测试版 · iOS 18 以上', '实时翻译', '断网前先下载设备支持的语言', 'green'],
+              ['通话音质 · 1.2', '最高 16 层编码', '沿用预测式压缩，根据双方设备支持的模式调整', 'cyan'],
+            ],
+            videoHeading: '27 秒有声实测对比视频',
+            videoMeta: '比较两段录音，试试看能听清多少地址和电话号码。',
+            sdkHeading: '在线试听对比（免安装播放）',
+            sdkMeta: '比较原始人声、Opus 和 UltraLow 端到端加密输出。试听文件使用早期 29.6 MB 引擎，1.2 使用新版模型。',
+            archHeading: '三层系统架构与 MIT 开源资产',
+            archMeta: '图为早期测试架构。直接克隆弱网射频实验室，或将 16 个地区＋国际 112 离线紧急救难多边形集成到你的项目',
+            ossAssets: [
+              ['MIT · PYTHON + REACT', '弱网与 920 MHz 射频仿真实验室', '本地对比 Mimi RVQ、Opus 16k 与 G.711，内置突发衰落与 920 MHz 跳频驻留时间校验。', 'https://github.com/LeiEdward/ultralow-voice-lab/blob/main/README.zh-CN.md'],
+              ['MIT · JSON + PYTHON + TS', '16 地区＋国际 112 离线紧急救难数据集', '免联网 WGS84 边界多边形与各国山难专线差异，附零依赖 Python 与 TypeScript 解析器。', 'https://github.com/LeiEdward/ultralow-voice-lab/tree/main/datasets/offline-emergency-numbers'],
+            ],
+            previewHeading: 'UltraLow Call · TestFlight 1.2',
+            previewMeta: '下图为英文示意图，1.2 实际界面为繁体中文。姓名、对话和字幕均为示例。',
+            shots: [
+              ['assets/screenshots/v1.2-en/01-nearby.jpg', '「无网」里的附近名单'],
+              ['assets/screenshots/v1.2-en/02-live-translation.jpg', '通话中的翻译字幕示例'],
+              ['assets/screenshots/v1.2-en/03-incoming.jpg', '附近来电的接听和拒接选项'],
+              ['assets/screenshots/v1.2-en/04-team.jpg', '小队无网对讲'],
+            ],
+            useCasesHeading: '最适合使用的真实场景',
+            useCases: [
+              ['救灾与停电应急', '基站断网仍可语音联系', '地震、台风与大范围停电导致手机无信号时，附近队友间可用无网通话报告位置与平安。'],
+              ['户外离线探险', '登山、海钓与偏远场域', '无网络、无基站的山林与海上免 SIM 卡附近实时通话，并支持 15 秒锁屏加密语音接力。'],
+              ['弱网死角与出国漫游', '高铁、地下室与限速网络', '慢速酒店 Wi-Fi 或限速漫游可尝试 Pro 弱网通话。支持锁屏来电响铃，仍需网络连接。'],
+              ['专属通信硬件合作', '远距离离线与跨国伴随设备', '专属硬件规格已定案，面向硬件厂商、芯片商与赞助伙伴开放 NDA 原型合作。'],
+            ],
+            guideHeading: '如何测试附近通话',
+            roadmapHeading: '产品发展路线',
+            videoSrc: 'assets/demo-zh-tw.mp4',
+            ghBtn: 'GitHub 项目',
+            footer: ['隐私政策', '使用条款', '技术支持', '第三方开源声明'],
+            guide: [
+              ['断网前', '先设置两部手机', '完成激活，允许 App 使用麦克风、本地网络和蓝牙。'],
+              ['1.2', '点附近的人', '两边都打开「无网」。如果对方处于蓝牙待机，请对方点通知打开 App，再接听来电。'],
+              ['1.2', '确认双方都听得见', '从听筒切到免提。听不见时请看双方的音量条，留意大约四秒后是否出现提示。'],
+              ['1.2 · iOS 18 以上', '开启翻译字幕', '先征得对方同意，让 App 保持在前台并选择支持的语言组合。免提时只看字幕，使用听筒或耳机时可开启朗读。'],
+            ],
+            roadmap: [
+              ['已上架 · App Store', 'iOS App v1.1', '附近通话免费，Pro 可拨出 6 位数字跨网通话。深色原生拨号界面、PushKit + CallKit 锁屏来电响铃、联系人防骚扰控制、无网附近实时通话与锁屏留言接力，以及硬件认证防滥用加密中继。'],
+              ['TestFlight · v1.2', '户外、音质与 Apple Watch 救援包', '免提通话优先使用 48 kHz 录音与通话音质升级、无网语音可选择附上离线 GPS 坐标／海拔／电量、加密送达回执与留言记录（支持取消待发送）、双向通知、后台蓝牙搜索附近的人强化、小队对讲＋小队长核准、Pro 专属保留号码与云端代转，以及 Apple Watch 独立查询各地救援号码。'],
+              ['TESTFLIGHT · 1.2', '通话与实时翻译', '测试拨出回铃音、音频恢复和实时翻译。沿用预测式压缩，双方设备支持时最高可用 16 层编码。'],
+              ['下一阶段 · Google Play', 'Android 跨平台互通', '已完成 Google Play Console 商店建档（com.ultralowvoice.call），下一步推出 Android 版实现双平台互通。'],
+              ['合作伙伴轨道（NDA）', '专属离线通信硬件', '携手硬件 OEM 与赞助伙伴推进远距离离线伴随硬件量产与法规认证。'],
+            ],
+          },
+        };
+
+        function detectInitialLang() {
+          const nav = (navigator.language || '').toLowerCase();
+          if (nav.startsWith('zh-cn') || nav.startsWith('zh-sg') || nav.startsWith('zh-hans')) return 'zhCn';
+          if (nav.startsWith('zh')) return 'zh';
+          return 'en';
+        }
+
+        let lang = detectInitialLang();
+        let activeTabIdx = 0;
+
+        function safeUrl(url) {
+          if (typeof url !== 'string') return '#';
+          const trimmed = url.trim();
+          if (/^(https?:|mailto:)/i.test(trimmed)) return trimmed;
+          return '#';
+        }
+
+        function pauseOtherMedia(current) {
+          document.querySelectorAll('audio, video').forEach((el) => {
+            if (el !== current && !el.paused) el.pause();
+          });
+        }
+
+        function pickCtaField(cfg, baseKey) {
+          if (lang === 'zhCn') return cfg[baseKey + 'ZhCn'] || cfg[baseKey + 'Zh'] || cfg[baseKey + 'En'];
+          if (lang === 'zh') return cfg[baseKey + 'Zh'] || cfg[baseKey + 'En'];
+          return cfg[baseKey + 'En'];
+        }
+
+        function applyCta() {
+          const cfg = window.ULTRALOW_CTA || {};
+          const ghLink = document.getElementById('github-link');
+          ghLink.href = safeUrl(cfg.repoUrl || '#');
+          ghLink.textContent = COPY[lang].ghBtn;
+
+          [
+            ['top', Boolean(cfg.showTopBanner), cfg.top || cfg],
+            ['bottom', Boolean(cfg.showBottomBanner), cfg.bottom || cfg],
+          ].forEach(([pos, show, slotCfg]) => {
+            const box = document.getElementById(pos + '-cta');
+            box.style.display = show ? 'flex' : 'none';
+            if (!show) return;
+            document.getElementById(pos + '-cta-badge').textContent = pickCtaField(slotCfg, 'badge');
+            document.getElementById(pos + '-cta-text').textContent = pickCtaField(slotCfg, 'headline');
+            const btn = document.getElementById(pos + '-cta-btn');
+            const targetHref = safeUrl(slotCfg.targetUrl || cfg.targetUrl || '#');
+            btn.textContent = pickCtaField(slotCfg, 'buttonLabel');
+            btn.href = targetHref;
+            if (/^mailto:/i.test(targetHref)) {
+              btn.removeAttribute('target');
+              btn.removeAttribute('rel');
+            } else {
+              btn.setAttribute('target', '_blank');
+              btn.setAttribute('rel', 'noopener noreferrer');
+            }
+          });
+        }
+
+        function renderAudioBench() {
+          const c = COPY[lang];
+          document.getElementById('sdk-heading').textContent = c.sdkHeading;
+          document.getElementById('sdk-meta').textContent = c.sdkMeta;
+
+          const tabs = document.getElementById('sdk-tabs');
+          tabs.textContent = '';
+          AUDIO_SCENARIOS.forEach((sc, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pill-btn' + (idx === activeTabIdx ? ' active' : '');
+            btn.textContent = sc.tab[lang];
+            btn.addEventListener('click', () => {
+              pauseOtherMedia(null);
+              activeTabIdx = idx;
+              renderAudioBench();
+            });
+            tabs.appendChild(btn);
+          });
+
+          const cur = AUDIO_SCENARIOS[activeTabIdx] || AUDIO_SCENARIOS[0];
+          document.getElementById('sdk-desc').textContent = cur.desc[lang];
+
+          const grid = document.getElementById('sdk-tracks-grid');
+          grid.textContent = '';
+          cur.tracks.forEach((tr) => {
+            const card = document.createElement('div');
+            card.className = 'track ' + tr.style;
+
+            const top = document.createElement('div');
+            top.className = 'track-top';
+            const h = document.createElement('h3');
+            h.className = 'track-title';
+            h.textContent = tr.title[lang];
+            const b = document.createElement('span');
+            b.className = 'badge ' + tr.style;
+            b.textContent = tr.badge[lang];
+            top.append(h, b);
+
+            const audio = document.createElement('audio');
+            audio.controls = true;
+            audio.preload = 'metadata';
+            audio.src = tr.file;
+            audio.addEventListener('play', () => pauseOtherMedia(audio));
+
+            const note = document.createElement('div');
+            note.className = 'track-note';
+            note.textContent = tr.note[lang];
+
+            card.append(top, audio, note);
+            grid.appendChild(card);
+          });
+        }
+
+        function renderPage() {
+          const c = COPY[lang];
+          document.documentElement.lang = c.htmlLang;
+          document.getElementById('hero-title').textContent = c.heroTitle;
+          document.getElementById('hero-sub').textContent = c.heroSub;
+          document.getElementById('video-heading').textContent = c.videoHeading;
+          document.getElementById('video-meta').textContent = c.videoMeta;
+          document.getElementById('arch-heading').textContent = c.archHeading;
+          document.getElementById('arch-meta').textContent = c.archMeta;
+          document.getElementById('preview-heading').textContent = c.previewHeading;
+          document.getElementById('preview-meta').textContent = c.previewMeta;
+          document.getElementById('guide-heading').textContent = c.guideHeading;
+          document.getElementById('usecases-heading').textContent = c.useCasesHeading;
+          document.getElementById('roadmap-heading').textContent = c.roadmapHeading;
+
+          document.getElementById('foot-privacy').textContent = c.footer[0];
+          document.getElementById('foot-terms').textContent = c.footer[1];
+          document.getElementById('foot-support').textContent = c.footer[2];
+          document.getElementById('foot-notices').textContent = c.footer[3];
+
+          document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+          document.getElementById('lang-zh').classList.toggle('active', lang === 'zh');
+          document.getElementById('lang-zh-cn').classList.toggle('active', lang === 'zhCn');
+
+          const hlBox = document.getElementById('highlights-row');
+          hlBox.textContent = '';
+          c.highlights.forEach(([label, val, sub, cls]) => {
+            const card = document.createElement('div');
+            card.className = 'stat-card';
+            const l = document.createElement('div');
+            l.className = 'stat-label';
+            l.textContent = label;
+            const v = document.createElement('div');
+            v.className = 'stat-val ' + cls;
+            v.textContent = val;
+            const s = document.createElement('div');
+            s.className = 'stat-sub';
+            s.textContent = sub;
+            card.append(l, v, s);
+            hlBox.appendChild(card);
+          });
+
+          const video = document.getElementById('demo-video');
+          if (video.getAttribute('src') !== c.videoSrc) {
+            pauseOtherMedia(null);
+            video.setAttribute('src', c.videoSrc);
+            video.load();
+          }
+
+          function renderCards(containerId, items) {
+            const box = document.getElementById(containerId);
+            box.textContent = '';
+            items.forEach(([tag, title, desc]) => {
+              const card = document.createElement('div');
+              card.className = 'info-card';
+              const t = document.createElement('div');
+              t.className = 'card-tag';
+              t.textContent = tag;
+              const h = document.createElement('h3');
+              h.textContent = title;
+              const p = document.createElement('p');
+              p.textContent = desc;
+              card.append(t, h, p);
+              box.appendChild(card);
+            });
+          }
+
+          const previewBox = document.getElementById('preview-grid');
+          previewBox.textContent = '';
+          c.shots.forEach(([src, alt]) => {
+            const card = document.createElement('div');
+            card.className = 'shot-card';
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = alt;
+            img.loading = 'lazy';
+            card.appendChild(img);
+            previewBox.appendChild(card);
+          });
+
+          const ossBox = document.getElementById('oss-grid');
+          ossBox.textContent = '';
+          c.ossAssets.forEach(([tag, title, desc, href]) => {
+            const link = document.createElement('a');
+            link.className = 'oss-card';
+            link.href = safeUrl(href);
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            const t = document.createElement('div');
+            t.className = 'card-tag';
+            t.textContent = tag;
+            const h = document.createElement('h3');
+            h.textContent = title;
+            const p = document.createElement('p');
+            p.textContent = desc;
+            link.append(t, h, p);
+            ossBox.appendChild(link);
+          });
+
+          renderCards('guide-grid', c.guide);
+          renderCards('usecases-grid', c.useCases);
+          renderCards('roadmap-grid', c.roadmap);
+          renderAudioBench();
+          applyCta();
+        }
+
+        document.getElementById('lang-en').addEventListener('click', () => { lang = 'en'; renderPage(); });
+        document.getElementById('lang-zh').addEventListener('click', () => { lang = 'zh'; renderPage(); });
+        document.getElementById('lang-zh-cn').addEventListener('click', () => { lang = 'zhCn'; renderPage(); });
+        document.getElementById('demo-video').addEventListener('play', function () { pauseOtherMedia(this); });
+
+        renderPage();
+      })();
+    </script>
+  </body>
+</html>

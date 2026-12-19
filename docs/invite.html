@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' https://leiedward.github.io data:;"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>UltraLow Call 加密通話邀請</title>
+    <meta
+      name="description"
+      content="免註冊帳號、免手機號碼。免費使用無網附近即時通話與離線語音留言，可接聽 Pro 親友的弱訊號加密來電。1.2 內部測試版另支援小隊對講。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UltraLow Call 加密通話邀請｜沒訊號也能免費通話與小隊對講" />
+    <meta
+      property="og:description"
+      content="免註冊、免手機號碼。免費使用無網通話與離線留言，也可接聽 Pro 親友的弱訊號來電。1.2 內部測試版另支援小隊對講。"
+    />
+    <meta property="og:image" content="https://leiedward.github.io/ultralow-voice-lab/assets/screenshots/v1.2-en/01-nearby.jpg" />
+    <meta property="og:url" content="https://leiedward.github.io/ultralow-voice-lab/invite.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        --canvas: #07090d;
+        --surface: #12161f;
+        --elevated: #1a202d;
+        --bevel: rgba(255, 255, 255, 0.08);
+        --hairline: rgba(255, 255, 255, 0.06);
+        --text: #f8fafc;
+        --sub: #94a3b8;
+        --muted: #7d8ca3;
+        --accent: #38bdf8;
+        --accent-ink: #041018;
+        --green: #22c55e;
+        --amber: #f59e0b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, rgba(56, 189, 248, 0.09), transparent 46%), var(--canvas);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans TC', sans-serif;
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 18px 40px;
+      }
+      .shell {
+        width: 100%;
+        max-width: 440px;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        padding: 0 2px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 0.98rem;
+        letter-spacing: 0.01em;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+      }
+      .lang-btn {
+        background: var(--surface);
+        color: var(--sub);
+        border: 1px solid var(--bevel);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        min-height: 36px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--bevel);
+        border-radius: 22px;
+        padding: 26px 22px 22px;
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+      }
+      .emblem {
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        background: rgba(56, 189, 248, 0.14);
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+        font-size: 1.55rem;
+        font-weight: 700;
+      }
+      .emblem.green {
+        background: rgba(34, 197, 94, 0.14);
+        border-color: rgba(34, 197, 94, 0.32);
+        color: var(--green);
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.12);
+        color: var(--accent);
+        font-size: 0.76rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .center {
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.38rem;
+        line-height: 1.3;
+        font-weight: 700;
+      }
+      .subtitle {
+        margin: 0 0 18px;
+        color: var(--sub);
+        font-size: 0.92rem;
+      }
+      .payload-box {
+        background: var(--elevated);
+        border: 1px solid var(--hairline);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .payload-meta {
+        min-width: 0;
+        text-align: left;
+      }
+      .payload-label {
+        font-size: 0.74rem;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+      .payload-value {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--text);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .copy-btn {
+        flex-shrink: 0;
+        background: rgba(56, 189, 248, 0.14);
+        color: var(--accent);
+        border: none;
+        border-radius: 999px;
+        padding: 8px 14px;
+        min-height: 40px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .copy-btn.copied {
+        background: rgba(34, 197, 94, 0.18);
+        color: var(--green);
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 50px;
+        border-radius: 14px;
+        font-size: 0.96rem;
+        font-weight: 700;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        padding: 12px 16px;
+        margin-bottom: 10px;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+      .btn-secondary {
+        background: var(--elevated);
+        color: var(--text);
+        border: 1px solid var(--bevel);
+      }
+      .btn-green {
+        background: var(--green);
+        color: var(--accent-ink);
+      }
+      .perks {
+        margin: 16px 0 0;
+        padding: 14px 0 0;
+        border-top: 1px solid var(--hairline);
+        list-style: none;
+      }
+      .perks li {
+        font-size: 0.84rem;
+        color: var(--sub);
+        margin-bottom: 7px;
+        padding-left: 18px;
+        position: relative;
+      }
+      .perks li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--green);
+        font-weight: 700;
+      }
+      .zk-note {
+        margin-top: 14px;
+        font-size: 0.76rem;
+        color: var(--muted);
+        text-align: center;
+      }
+      .footer-links {
+        margin-top: 16px;
+        text-align: center;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .footer-links a {
+        color: var(--sub);
+        text-decoration: none;
+        margin: 0 8px;
+      }
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="topbar">
+        <a class="brand" href="./">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>UltraLow Call</span>
+        </a>
+        <button id="langToggle" class="lang-btn" type="button">English</button>
+      </div>
+
+      <section class="card">
+        <div class="center">
+          <div id="emblem" class="emblem" aria-hidden="true">U</div>
+          <div id="badge" class="pill">端對端加密邀請</div>
+          <h1 id="headline">加入 UltraLow Call</h1>
+          <p id="subtitle" class="subtitle"></p>
+        </div>
+
+        <div id="payloadBox" class="payload-box hidden">
+          <div class="payload-meta">
+            <div id="payloadLabel" class="payload-label"></div>
+            <div id="payloadValue" class="payload-value"></div>
+          </div>
+          <button id="copyBtn" class="copy-btn" type="button">複製</button>
+        </div>
+
+        <a id="openAppBtn" class="btn btn-primary hidden" href="#">在 UltraLow Call 開啟</a>
+        <a
+          id="appStoreBtn"
+          class="btn btn-secondary"
+          href="https://apps.apple.com/app/id6847125880"
+          rel="noopener noreferrer"
+        >
+          免費前往 App Store 下載
+        </a>
+
+        <ul id="perksList" class="perks"></ul>
+      </section>
+
+      <p id="zkNote" class="zk-note"></p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./">官網介紹</a>
+        <a href="./privacy.html">隱私權政策</a>
+        <a href="./support.html">技術支援</a>
+      </nav>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var APP_STORE_URL = 'https://apps.apple.com/app/id6847125880';
+        var currentLang = (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+
+        function sanitizeName(raw) {
+          if (!raw) return '';
+          var cleaned = String(raw).replace(/[\u0000-\u001F\u007F-\u009F]/g, '').trim();
+          return cleaned.slice(0, 24);
+        }
+
+        function canonicalizePublicKey(raw) {
+          if (!raw) return null;
+          // URLSearchParams decodes '+' as space, so restore spaces and base64url '-'/'_' cleanly
+          var s = String(raw).trim().replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/');
+          while (s.length % 4 !== 0) s += '=';
+          if (!/^[A-Za-z0-9+/]{42,44}=?=?$/.test(s)) return null;
+          try {
+            var decoded = atob(s);
+            if (decoded.length !== 32) return null;
+            return btoa(decoded);
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function normalizePttCode(raw) {
+          if (!raw) return null;
+          var norm = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
+          if (norm.length < 4 || norm.length > 16) return null;
+          return norm;
+        }
+
+        function parseInviteFromHash() {
+          var rawHash = (window.location.hash || '').replace(/^#/, '');
+          if (!rawHash) return { mode: 'general' };
+          var params = new URLSearchParams(rawHash);
+          var senderName = sanitizeName(params.get('n') || '');
+
+          var ptt = normalizePttCode(params.get('ptt'));
+          if (ptt) {
+            return {
+              mode: 'ptt',
+              code: ptt,
+              senderName: senderName,
+              deepLink: 'ulv://ptt/' + ptt,
+              copyValue: ptt,
+            };
+          }
+
+          var pk = canonicalizePublicKey(params.get('pk'));
+          if (pk) {
+            return {
+              mode: 'pk',
+              pk: pk,
+              senderName: senderName,
+              deepLink: 'ulv://pk/' + pk,
+              copyValue: 'ulv://pk/' + pk,
+            };
+          }
+
+          return { mode: 'invalid' };
+        }
+
+        var invite = parseInviteFromHash();
+        var copyResetTimer = null;
+
+        function render() {
+          var isZh = currentLang === 'zh';
+          document.documentElement.lang = isZh ? 'zh-Hant' : 'en';
+
+          var langBtn = document.getElementById('langToggle');
+          var emblem = document.getElementById('emblem');
+          var badge = document.getElementById('badge');
+          var headline = document.getElementById('headline');
+          var subtitle = document.getElementById('subtitle');
+          var payloadBox = document.getElementById('payloadBox');
+          var payloadLabel = document.getElementById('payloadLabel');
+          var payloadValue = document.getElementById('payloadValue');
+          var copyBtn = document.getElementById('copyBtn');
+          var openAppBtn = document.getElementById('openAppBtn');
+          var appStoreBtn = document.getElementById('appStoreBtn');
+          var perksList = document.getElementById('perksList');
+          var zkNote = document.getElementById('zkNote');
+
+          langBtn.textContent = isZh ? 'English' : '繁體中文';
+          appStoreBtn.href = APP_STORE_URL;
+
+          var perks = isZh
+            ? [
+                '免註冊帳號、免綁手機號碼，本機端對端加密',
+                '附近無網通話與離線留言免費。請保持 Wi-Fi 和藍牙開啟',
+                '1.2 內部測試版可用小隊對講頻道，按住說話',
+                '免費安裝即可接聽親友的弱訊號來電，無須訂閱 Pro',
+              ]
+            : [
+                'No account or phone number required, end-to-end encrypted on device',
+                'Keep Wi-Fi and Bluetooth on for free nearby calls and offline voice drops',
+                'Try the free team walkie-talkie channels in the internal 1.2 beta',
+                'Receive weak-signal calls from Pro callers for free with no subscription needed',
+              ];
+
+          while (perksList.firstChild) perksList.removeChild(perksList.firstChild);
+          perks.forEach(function (text) {
+            var li = document.createElement('li');
+            li.textContent = text;
+            perksList.appendChild(li);
+          });
+
+          zkNote.textContent = isZh
+            ? '零知識隱私保護：此邀請識別資訊只保留在網址 # 之後，瀏覽器不會傳送給任何伺服器。'
+            : 'Zero-knowledge privacy: invite details stay strictly after # in your browser and are never sent to any server.';
+
+          if (invite.mode === 'ptt') {
+            emblem.textContent = isZh ? '對講' : 'TALK';
+            emblem.className = 'emblem';
+            badge.textContent = isZh ? '小隊無網對講邀請' : 'Offline Team Walkie-Talkie Invite';
+            headline.textContent = invite.senderName
+              ? (isZh ? invite.senderName + ' 邀請你加入小隊對講' : invite.senderName + ' invited you to Team Walkie-Talkie')
+              : (isZh ? '加入小隊無網對講頻道' : 'Join Offline Team Walkie-Talkie');
+            subtitle.textContent = isZh
+              ? '已安裝 App 請直接開啟帶入頻道；尚未安裝請先從 App Store 免費下載，再回到此頁點選開啟。'
+              : 'Already installed? Open directly to load the channel. New to UltraLow Call? Download free on the App Store, then return here to open.';
+            payloadBox.classList.remove('hidden');
+            payloadLabel.textContent = isZh ? '加密對講頻道碼' : 'Encrypted Channel Code';
+            payloadValue.textContent = invite.code;
+            copyBtn.textContent = isZh ? '複製頻道碼' : 'Copy Code';
+            openAppBtn.classList.remove('hidden');
+            openAppBtn.className = 'btn btn-primary';
+            openAppBtn.href = invite.deepLink;
+            openAppBtn.textContent = isZh ? '在 UltraLow Call 開啟頻道' : 'Open Channel in UltraLow Call';
+            appStoreBtn.className = 'btn btn-secondary';
+            appStoreBtn.textContent = isZh ? '尚未安裝？免費下載 App' : 'Download Free on App Store';
+          } else if (invite.mode === 'pk') {
+            emblem.textContent = invite.senderName ? invite.senderName.charAt(0).toUpperCase() : 'U';
+            emblem.className = 'emblem green';
+            badge.textContent = isZh ? '端對端加密名片' : 'Encrypted Contact Card';
+            headline.textContent = invite.senderName
+              ? (isZh ? '加入「' + invite.senderName + '」為加密聯絡人' : 'Add ' + invite.senderName + ' as an Encrypted Contact')
+              : (isZh ? '加入 UltraLow Call 加密聯絡人' : 'Add UltraLow Call Encrypted Contact');
+            subtitle.textContent = isZh
+              ? '互加名片後，弱訊號或完全無網時點名字就能直接加密通話，也能互傳附帶離線座標的語音留言。'
+              : 'Once paired, tap their name to place end-to-end encrypted calls on 1-bar cellular or zero-SIM offline mesh.';
+            payloadBox.classList.remove('hidden');
+            payloadLabel.textContent = isZh ? '加密名片連結（僅含公開金鑰）' : 'Encrypted Card Link (Public Key Only)';
+            payloadValue.textContent = invite.copyValue;
+            copyBtn.textContent = isZh ? '複製連結' : 'Copy Link';
+            openAppBtn.classList.remove('hidden');
+            openAppBtn.className = 'btn btn-green';
+            openAppBtn.href = invite.deepLink;
+            openAppBtn.textContent = isZh ? '在 UltraLow Call 加入聯絡人' : 'Add Contact in UltraLow Call';
+            appStoreBtn.className = 'btn btn-secondary';
+            appStoreBtn.textContent = isZh ? '尚未安裝？免費下載 App' : 'Download Free on App Store';
+          } else {
+            emblem.textContent = 'U';
+            emblem.className = 'emblem';
+            badge.textContent = isZh ? '無網與極低訊號加密通話' : 'Zero-SIM & Ultra-Low Bandwidth Voice';
+            headline.textContent = invite.mode === 'invalid'
+              ? (isZh ? '邀請連結格式不完整' : 'Incomplete Invite Link')
+              : (isZh ? '下載 UltraLow Call' : 'Get UltraLow Call');
+            subtitle.textContent = invite.mode === 'invalid'
+              ? (isZh ? '請向對方重新索取名片或小隊對講邀請連結，或先從 App Store 免費安裝 App。' : 'Ask your friend for a fresh card or channel link, or install UltraLow Call free from the App Store.')
+              : (isZh ? '沒訊號也能附近即時通話。Pro 支援弱網跨網通話，1.2 內部測試版另有小隊對講。' : 'Call nearby without a SIM, use Pro for weak-network calls, or try team walkie-talkie in the internal 1.2 beta.');
+            payloadBox.classList.add('hidden');
+            openAppBtn.classList.add('hidden');
+            appStoreBtn.className = 'btn btn-primary';
+            appStoreBtn.textContent = isZh ? '免費前往 App Store 下載' : 'Download Free on App Store';
+          }
+        }
+
+        document.getElementById('langToggle').addEventListener('click', function () {
+          currentLang = currentLang === 'zh' ? 'en' : 'zh';
+          render();
+        });
+
+        document.getElementById('copyBtn').addEventListener('click', function () {
+          if (!invite.copyValue) return;
+          var btn = document.getElementById('copyBtn');
+          var done = function () {
+            btn.classList.add('copied');
+            btn.textContent = currentLang === 'zh' ? '已複製' : 'Copied';
+            clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(function () {
+              btn.classList.remove('copied');
+              render();
+            }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(invite.copyValue).then(done).catch(done);
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = invite.copyValue;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+
+        window.addEventListener('hashchange', function () {
+          invite = parseInviteFromHash();
+          render();
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>

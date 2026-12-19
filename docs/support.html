@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UltraLow Call | Support &amp; FAQ / 技術支援</title>
+    <style>
+      :root {
+        --bg: #080c12;
+        --panel: #0f1622;
+        --border: #1e2c42;
+        --text: #edf3fb;
+        --sub: #98abc5;
+        --cyan: #22d3ee;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans TC', 'Noto Sans SC', sans-serif;
+        line-height: 1.65;
+      }
+      a { color: var(--cyan); }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin-bottom: 18px;
+      }
+      h1 { margin: 0 0 8px; font-size: 1.6rem; }
+      h2 { margin: 18px 0 6px; font-size: 1.05rem; color: var(--cyan); }
+      p, li { color: var(--sub); font-size: 0.94rem; }
+      ol, ul { padding-left: 20px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>UltraLow Call 技術支援 / Support</h1>
+      <p>需要協助或回報問題，請來信 <a href="mailto:liedward0122@gmail.com">liedward0122@gmail.com</a> · <a href="#english">English</a> · <a href="#simplified">简体中文</a></p>
+
+      <div class="card">
+        <h2>快速開始（繁體中文）· App Store 1.1</h2>
+        <ol>
+          <li>附近通話免費。兩支 iPhone 完成啟用後，請保持 Wi-Fi 和藍牙開啟，允許麥克風、區域網路和藍牙權限，再開啟「無網」。不需連上網際網路。</li>
+          <li><strong>弱網 6 碼跨網通話（高鐵、地下室、出國限速漫遊）</strong> 使用 UltraLow Call Pro 撥出。切換到下方「通話」分頁，與對方輸入同一組 6 位數字（例如 <code>842917</code>，免輸入減號），點選綠色撥號鍵建立端對端加密通話。原版 2.88 kbps 測試的雙向流量每小時不到 3 MB，實際用量隨編碼模式和連線而異。</li>
+          <li><strong>確認端對端加密安全碼</strong> 通話建立後，可於通話畫面與對方核對 60 碼安全碼。</li>
+          <li><strong>自訂名稱與防騷擾隱私</strong> 至「設定」的「隱私與個人」，設定「我的顯示名稱」，並切換「誰能呼叫我」。預設為「僅限聯絡人」，也可選「所有人」或「勿擾」。</li>
+          <li><strong>訂閱管理與恢復購買</strong> 無網通話與無網留言免費使用。撥出跨網弱網通話需訂閱 UltraLow Call Pro（年費方案的 7 天免費試用資格與實際優惠以購買畫面為準）。換機或重裝後請到「設定」點選「恢復購買」。取消續訂請至 iPhone「設定 -&gt; Apple 帳號 -&gt; 訂閱項目」管理。</li>
+        </ol>
+
+        <h2>TestFlight 1.2 · 內部測試（iOS 15.1 以上）</h2>
+        <ol>
+          <li><strong>找不到對方？</strong>兩支手機都安裝 1.2 測試版，在附近開啟「無網」，檢查權限與「誰能呼叫我」設定。點對方的名字撥出。若對方在藍牙待機，請對方點通知開啟 App，再接聽或拒接。</li>
+          <li><strong>接通卻聽不到人聲？</strong>先檢查靜音和藍牙耳機。切換聽筒或擴音，再輪流說話。請記下哪一端聽不到、兩邊的音量條是否有動，以及約四秒後是否出現收音、傳送或接收提示。</li>
+          <li><strong>如何測試即時翻譯？</strong>使用 iOS 18 以上且支援這組語言的 iPhone，先連網下載語言。徵得對方同意後，開啟即時翻譯，允許語音辨識，選擇「對方說」與「翻譯成」。App 需留在前景。擴音時只看字幕，改用聽筒或耳機後可開啟「朗讀完整譯文」。數字與否定詞請向對方確認。</li>
+          <li><strong>互加聯絡人與相機掃描 QR Code</strong> 點選右上角 QR 圖示開啟「我的名片」讓對方掃描，或在「聯絡人」分頁點右上角「+」開啟相機直接掃描好友名片。加為好友後，點選聯絡人並確認即可呼叫對方。跨網來電支援 PushKit 和 CallKit 螢幕鎖定響鈴，實際來電取決於網路和系統狀態。</li>
+          <li><strong>小隊對講與離線語音留言（免費）</strong> 在「無網」開啟「小隊無網對講」，按住說話，支援小隊長入隊核准。也能錄製最長 15 秒的加密留言。授權定位並取得座標後，可附上 GPS 座標、海拔與電量，透過螢幕鎖定藍牙接力或 Pro 弱網雲端代轉。請在「已寄出」查看送達回執或取消待傳送的留言。</li>
+          <li><strong>專屬保留號碼與小隊長頻道</strong> Pro 訂戶可在「設定」管理專屬保留 6 碼和小隊長頻道碼。</li>
+        </ol>
+        <p>回報時請附兩端的機型、iOS 和 App 版本、音訊輸出與畫面提示。請勿附上私人通話、地址或安全碼。</p>
+      </div>
+
+      <div class="card" id="english" lang="en">
+        <h2>Quick Start (English) · App Store 1.1</h2>
+        <ol>
+          <li>Nearby calls are free. Set up both iPhones before going offline. Keep Wi-Fi and Bluetooth on. Allow microphone, local network and Bluetooth access, then open the Offline tab.</li>
+          <li><strong>Weak-Network 6-Digit Calls (1-Bar Cellular, Elevators, Throttled Roaming)</strong> Use UltraLow Call Pro to place calls. Open the <strong>Call</strong> tab, enter the same 6 digits on both iPhones (e.g. <code>842917</code>, no hyphen), and tap the green Call button to start an encrypted call. The original 2.88 kbps test used under 3 MB/hour. Usage varies with mode and connection.</li>
+          <li><strong>Verify Encryption</strong> Compare the 60-digit Safety Number with the other person on the call screen.</li>
+          <li><strong>Display Name &amp; Anti-Spam Privacy</strong> Open the <strong>Settings</strong> tab under Privacy &amp; Profile to customize your display name and choose who can discover and call you. Contacts Only is the default. You can switch to Everyone or Do Not Disturb.</li>
+          <li><strong>Subscriptions &amp; Restore Purchases</strong> Offline calling and offline voice drops are free to use. To place a call across networks, use UltraLow Call Pro (check the purchase screen for eligibility and current terms of the 7-day trial on the yearly plan). Tap Restore Purchases in Settings on a new device, or manage/cancel anytime in iPhone Settings &gt; Apple Account &gt; Subscriptions.</li>
+        </ol>
+
+        <h2>TestFlight 1.2 · Internal beta (iOS 15.1 or later)</h2>
+        <ol>
+          <li><strong>Cannot find the other phone?</strong> Install the 1.2 beta on both phones and open the Offline tab nearby. Check permissions and who can call you. Tap the other person’s name to dial. If their phone is on Bluetooth standby, they can open the notification and answer or decline in the app.</li>
+          <li><strong>Connected but no sound?</strong> Check mute and Bluetooth headphones. Switch between the receiver and speaker, then speak in turn. Note who lost sound, whether both level meters move and whether you see a message about capture, sending or receiving after four seconds.</li>
+          <li><strong>Testing live translation?</strong> Use iOS 18 or later and download a supported language pair in advance. Ask the speaker for permission, enable translation and speech recognition, then select the spoken and target languages. Keep the app in the foreground. Speakerphone shows captions. Use the receiver or headphones to turn on readout. Confirm numbers and negatives with the speaker.</li>
+          <li><strong>Encrypted Contacts &amp; In-App Camera QR Scan</strong> Tap the top-right QR icon to share your encrypted card or tap "+" in the <strong>Contacts</strong> tab to scan a friend's QR card directly with the camera. Once added, tap a contact and confirm to call with native CallKit + PushKit lock-screen ringing when the network and system allow.</li>
+          <li><strong>Offline Nearby Calling, Team Walkie-Talkie &amp; Voice Drops (Free)</strong> Open the <strong>Offline</strong> tab and allow Local Network and Bluetooth permissions. Tap any discovered nearby name for free zero-SIM live calling, open an encrypted Team Walkie-Talkie channel (with optional leader knock-to-join approval), or record an encrypted voice drop of up to 15 seconds with GPS coordinates, altitude and battery level when location is available and permitted for pocket BLE relay and optional Pro weak-signal cloud bridge delivery. Check Sent for receipts or cancel pending messages.</li>
+          <li><strong>Reserved numbers and team leader channels</strong> Pro subscribers can manage a reserved personal six-digit number and team leader channel code in Settings.</li>
+        </ol>
+        <p>Include both phone models, iOS and app versions, audio outputs and any messages when you contact us. Leave out private conversations, addresses and safety numbers.</p>
+      </div>
+
+      <div class="card" id="simplified" lang="zh-Hans">
+        <h2>快速开始（简体中文）· App Store 1.1</h2>
+        <ol>
+          <li>附近通话免费。两部 iPhone 完成激活后，保持 Wi-Fi 和蓝牙开启，允许麦克风、本地网络和蓝牙权限，再打开「无网」。无需连接互联网。</li>
+          <li><strong>弱网 6 位数字通话</strong> 使用 UltraLow Call Pro 拨出跨网电话。双方在「通话」中输入同一组 6 位数字，例如 <code>842917</code>，无需连字符，点绿色拨号键。原版 2.88 kbps 测试的双向流量每小时不足 3 MB，实际流量取决于编码模式和网络。</li>
+          <li><strong>安全码</strong> 通话时可与对方核对屏幕上的 60 位安全码。</li>
+          <li><strong>显示名称和防骚扰</strong> 在「设置」的「隐私与个人」内修改显示名称和来电权限。默认仅限联系人，也可选所有人或勿扰。</li>
+          <li><strong>订阅和恢复购买</strong> 附近通话和离线留言免费。年费方案的 7 天试用资格及优惠以购买页面为准。更换手机或重新安装后，在 App 设置中点「恢复购买」。管理或取消订阅请到 iPhone「设置」&gt;「Apple 账户」&gt;「订阅」。</li>
+        </ol>
+
+        <h2>TestFlight 1.2 · 内部测试（iOS 15.1 以上）</h2>
+        <ol>
+          <li><strong>找不到对方？</strong>两部手机都安装 1.2 测试版，在附近打开「无网」，检查权限与来电设置。点对方的名字拨出。若对方处于蓝牙待机，请对方点通知打开 App，再接听或拒接。</li>
+          <li><strong>接通却听不到人声？</strong>先检查静音和蓝牙耳机。切换听筒或免提，再轮流说话。请记下哪一端听不到、两边的音量条是否在动，以及大约四秒后是否出现录音、发送或接收提示。</li>
+          <li><strong>如何测试实时翻译？</strong>使用 iOS 18 以上并支持这组语言的 iPhone，先联网下载语言。征得对方同意后，开启实时翻译，允许语音识别，选择对方使用的语言和目标语言。App 需保持在前台。免提时只看字幕，改用听筒或耳机后可开启译文朗读。数字和否定词请向对方确认。</li>
+          <li><strong>名片与二维码</strong> 点右上角二维码图标展示「我的名片」，或在「联系人」点「+」扫描对方的名片。添加后点联系人，确认拨出。跨网来电支持 PushKit 和 CallKit 锁屏响铃，实际来电取决于网络和系统状态。</li>
+          <li><strong>小队对讲与离线语音留言（免费）</strong> 打开「无网」里的小队对讲，按住说话，可启用队长入队审批。语音留言最长 15 秒。授权定位并获取坐标后，可附上 GPS 坐标、海拔和电量。通过锁屏蓝牙接力或 Pro 弱网云端转发后，可在「已发送」查看回执或取消待发送的留言。</li>
+          <li><strong>专属保留号码和队长频道</strong> Pro 用户可在设置中管理个人专属 6 位号码和队长频道码。</li>
+        </ol>
+        <p>反馈时请附双方的手机型号、iOS 和 App 版本、音频输出与屏幕提示。请勿附上私人通话、地址或安全码。</p>
+      </div>
+
+      <p><a href="./privacy.html">Privacy Policy / 隱私權政策</a> · <a href="./terms.html">Terms of Use (EULA) / 使用條款</a> · <a href="./">UltraLow Voice Lab Demo</a></p>
+    </div>
+  </body>
+</html>

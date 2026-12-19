@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UltraLow Call | Privacy Policy / 隱私權政策</title>
+    <style>
+      :root {
+        --bg: #080c12;
+        --panel: #0f1622;
+        --border: #1e2c42;
+        --text: #edf3fb;
+        --sub: #98abc5;
+        --cyan: #22d3ee;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans TC', 'Noto Sans SC', sans-serif;
+        line-height: 1.65;
+      }
+      a { color: var(--cyan); }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin-bottom: 18px;
+      }
+      h1 { margin: 0 0 8px; font-size: 1.6rem; }
+      h2 { margin: 20px 0 8px; font-size: 1.08rem; color: var(--cyan); }
+      p, li { color: var(--sub); font-size: 0.94rem; }
+      ul { padding-left: 20px; }
+      .meta { font-size: 0.84rem; color: var(--sub); margin-bottom: 18px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>UltraLow Call 隱私權政策 / Privacy Policy</h1>
+      <div class="meta">Effective Date / 生效日期：2026-12-17 · Contact / 聯絡信箱：<a href="mailto:liedward0122@gmail.com">liedward0122@gmail.com</a></div>
+
+      <div class="card">
+        <h2>繁體中文（台灣）</h2>
+        <p>UltraLow Call 是一款無須註冊帳號、無廣告、無第三方追蹤器的端對端加密語音通話應用程式。我們不蒐集姓名、電話號碼或通訊錄，也不出售任何使用者資料。</p>
+        <ul>
+          <li><strong>零個人帳號資料</strong>：您不需提供手機門號、電子郵件、真實姓名或建立帳號即可使用本應用程式；本機聯絡人清單與顯示名稱僅存放於您的裝置中。</li>
+          <li><strong>端對端加密與本機金鑰</strong>：您的 X25519 身分私鑰僅產生並儲存於您的裝置安全儲存區（iOS Keychain / Android 私密儲存區），永不上傳至任何伺服器。所有語音皆於本機完成編解碼與 ChaCha20-Poly1305 加密。</li>
+          <li><strong>螢幕鎖定來電推播與裝置安全驗證（僅作功能與防濫用用途）</strong>：為支援螢幕鎖定來電響鈴（Apple PushKit VoIP）並防範中繼伺服器遭自動化濫用（Apple App Attest），後端僅保存與您匿名公鑰雜湊綁定之 VoIP 推播權杖與硬體驗證識別碼。該資料全程傳輸加密、不與任何個人身分關聯、不分享給第三方，且伺服器不保存通話紀錄或音訊內容。</li>
+          <li><strong>零知識盲轉發中繼</strong>：使用跨網 6 碼或聯絡人弱網通話時，中繼伺服器僅依硬體驗證簽章放行並即時轉送已加密 UDP 封包，無法解密語音，也不保留通聯歷史或錄音。</li>
+          <li><strong>無網近距直連與螢幕鎖定語音留言轉傳</strong>：使用無網即時通話、小隊對講或 15 秒加密語音留言時，資料透過近場無線與藍牙於鄰近裝置間以密文傳輸；路過協助轉傳的裝置無法讀取寄件人、座標或語音內容，唯有指定收件人可於本機解密收聽。</li>
+          <li><strong>選用性弱網雲端盲橋接（72 小時自動銷毀）</strong>：若您於設定中開啟「有網路時自動轉交留言」，裝置在恢復微弱網路訊號時，會將路過攜帶之小於 4 KB 密封加密留言上傳至零知識盲暫存信箱（僅含匿名 8-byte 收件雜湊與密文，伺服器無法得知寄件人、座標或語音內容）。收件人以裝置私鑰簽章驗證下載後即刻刪除，未領取者最長於 72 小時內自動永久銷毀；您可隨時於設定中關閉此開關。</li>
+          <li><strong>裝置權限用途與離線求救號碼</strong>：麥克風僅用於即時加密通話、小隊對講與使用者主動錄製之 15 秒留言；相機權限僅於使用者在「新增聯絡人」或「小隊對講」主動開啟掃描器時，於本機即時辨識名片或頻道 QR Code，影像絕不儲存或上傳；定位權限僅於本機離線讀取衛星座標（供錄製留言時端對端加密夾帶座標、顯示本機海拔與座標，以及在 iPhone 與 Apple Watch 上自動對應當地離線求救號碼），絕不上傳至我們的伺服器；區域網路與藍牙僅用於附近探索與無網加密留言轉傳。各國緊急求救號碼表內建於本機離線資料庫，撥號直接呼叫系統電信網路。</li>
+          <li><strong>選用性 Pro 專屬保留號碼與小隊長頻道</strong>：若 Pro 訂戶主動申請保留個人 6 位數字號碼或小隊長頻道碼，後端僅儲存與您裝置公鑰綁定之保留號碼、去識別化之 Apple 原始訂閱交易雜湊（用於 1 組個人號與 1 組小隊頻道配額及到期 30 天寬限保護），以及特殊連號／山岳關鍵字申請時您主動填寫的用途說明（供人工防搶註審核）。我們不蒐集姓名、電話門號或電子郵件，您可隨時於 App 內一鍵釋出並刪除保留紀錄。</li>
+          <li><strong>應用程式內訂閱</strong>：UltraLow Call Pro 訂閱付款與權益驗證由 Apple App Store（StoreKit 2）直接於裝置端處理，我們不會取得您的付款資訊或 Apple 帳號身分。</li>
+          <li><strong>聯絡我們</strong>：若對本隱私權政策有任何疑問，請來信 <a href="mailto:liedward0122@gmail.com">liedward0122@gmail.com</a>。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>English</h2>
+        <p>UltraLow Call is an account-free, ad-free, tracker-free end-to-end encrypted voice calling app. We do not collect phone numbers, emails, names, or address books, and we never sell or share user data with third parties.</p>
+        <ul>
+          <li><strong>No Personal Account Data</strong>: No phone number, email address, real name, or account registration is required. Saved contacts and custom display names remain stored locally on your device.</li>
+          <li><strong>End-to-End Encryption &amp; On-Device Keys</strong>: Your X25519 private key is generated and stored solely in device secure storage (iOS Keychain / Android private storage) and never leaves your device. Speech compression and ChaCha20-Poly1305 encryption run strictly on-device.</li>
+          <li><strong>Lock-Screen VoIP Push &amp; Hardware Attestation (App Functionality &amp; Anti-Abuse Only)</strong>: To deliver lock-screen incoming call ringing (Apple PushKit) and prevent automated relay abuse (Apple App Attest), our backend stores only an anonymous device VoIP push token and hardware attestation identifier keyed to an anonymous public-key hash. Data is encrypted in transit, never linked to personal identity, never shared with third parties, and never used to log call history or audio.</li>
+          <li><strong>Zero-Knowledge Blind Relay</strong>: During cross-network weak-signal calls, the UDP relay verifies hardware-attested admission tags and forwards opaque encrypted packets in real time. It cannot decrypt voice audio and stores zero call logs or recordings.</li>
+          <li><strong>Offline Nearby Calling &amp; Encrypted Voice Drops</strong>: Offline calls, team walkie-talkie, and 15-second encrypted voice drops travel over local peer-to-peer wireless and Bluetooth in encrypted form. Passing devices relaying encrypted drops cannot read sender identity, coordinates, or audio; only the intended recipient can decrypt playback on-device.</li>
+          <li><strong>Optional Blind Cloud Voice Drop Bridge (72-Hour Auto-Deletion)</strong>: When you enable "Auto-Forward Drops When Online" in Settings, a device regaining weak network signal uploads carried sealed voice drops (&lt; 4 KB ciphertext) to a zero-knowledge blind mailbox indexed only by an anonymous 8-byte recipient hash. The server cannot read sender identity, coordinates, or speech. Drops are deleted immediately upon recipient private-key authenticated delivery or automatically purged within 72 hours. You may disable this toggle at any time.</li>
+          <li><strong>Device Permissions &amp; Offline Emergency Numbers</strong>: Microphone access is used solely for live encrypted calls, team walkie-talkie, and user-initiated 15-second voice drops. Camera access is used strictly on-device when you open the QR scanner to add contacts or join a team channel; camera frames are never saved or uploaded. Location permission is read strictly on-device for offline GNSS coordinates (attached end-to-end encrypted inside voice drops when enabled, displayed locally with altitude, and matched locally on iPhone and Apple Watch against the bundled offline emergency directory) and is never uploaded to our servers. Local Network and Bluetooth permissions are used solely for nearby discovery and encrypted offline relay. International emergency numbers are stored locally offline and dial strictly through the system cellular dialer.</li>
+          <li><strong>Optional Pro Reserved Personal Numbers &amp; Team Leader Channels</strong>: If a Pro subscriber chooses to reserve a personal 6-digit number or team leader channel code, our backend stores only the reserved code bound to your device public key, a one-way hash of your StoreKit 2 original transaction ID (used strictly for the 1-personal + 1-team quota and 30-day post-expiry grace protection), and any optional purpose note you submit for vanity or mountain/rescue keyword review. No real name, phone number, or email is collected, and you may release and delete your reserved code inside the app at any time.</li>
+          <li><strong>In-App Subscriptions</strong>: UltraLow Call Pro subscription billing and entitlement verification are handled directly on-device by Apple App Store (StoreKit 2). We do not receive your payment details or Apple Account identity.</li>
+          <li><strong>Contact</strong>: Questions about this policy may be sent to <a href="mailto:liedward0122@gmail.com">liedward0122@gmail.com</a>.</li>
+        </ul>
+      </div>
+
+      <p><a href="./terms.html">Terms of Use (EULA) / 使用條款</a> · <a href="./support.html">Support / 技術支援</a> · <a href="./">UltraLow Voice Lab Demo</a></p>
+    </div>
+  </body>
+</html>

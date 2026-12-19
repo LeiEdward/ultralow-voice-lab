@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 436" width="1120" height="436" role="img" aria-labelledby="title desc">
+  <title id="title">UltraLow Voice Engineering Benchmark: 2.88 kbps Encrypted Speech Under 23.5% Burst Packet Loss</title>
+  <desc id="desc">Comparison of voice bitrate and hourly two-way data usage across G.711 PCM (64 kbps), standard VoIP/Opus (32 kbps), and UltraLow Voice (2.88 kbps, under 3 MB per hour, intelligible at 23.5% burst packet loss inside a 29.6 MB on-device engine).</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070C15"/>
+      <stop offset="55%" stop-color="#0B1322"/>
+      <stop offset="100%" stop-color="#08121E"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="roseGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <linearGradient id="slateGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1E293B" opacity="0.65"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer Rounded Canvas -->
+  <rect x="2" y="2" width="1116" height="432" rx="20" fill="url(#bgGrad)" stroke="#1E2E46" stroke-width="2"/>
+  <rect x="2" y="2" width="1116" height="432" rx="20" fill="url(#dotGrid)"/>
+
+  <!-- Header Row -->
+  <rect x="36" y="28" width="258" height="26" rx="13" fill="#0F293A" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="52" cy="41" r="4" fill="#22D3EE"/>
+  <text x="64" y="45" fill="#67E8F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.9">ULTRALOW VOICE BENCHMARK</text>
+
+  <rect x="822" y="28" width="262" height="26" rx="13" fill="#0A2622" stroke="#10B981" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="953" y="45" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">29.6 MB ON-DEVICE · E2EE · 0 SIM</text>
+
+  <text x="36" y="92" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.4">Clear Encrypted Speech at 2.88 kbps</text>
+  <text x="36" y="119" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="500">Under 3 MB per hour of two-way calling, intelligible through 23.5% burst packet loss, and zero-SIM nearby fallback.</text>
+
+  <!-- Left Chart Card -->
+  <rect x="36" y="142" width="588" height="262" rx="16" fill="#0D1626" stroke="#1E304B" stroke-width="1.2"/>
+  <text x="58" y="172" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Bitrate &amp; Hourly Two-Way Data Footprint</text>
+  <text x="602" y="172" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">LOWER IS MORE RESILIENT</text>
+
+  <!-- Row 1: G.711 -->
+  <text x="58" y="206" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Carrier PCM (G.711)</text>
+  <text x="602" y="206" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">64.0 kbps · ~57.6 MB/hr</text>
+  <rect x="58" y="216" width="544" height="16" rx="8" fill="#172338"/>
+  <rect x="58" y="216" width="544" height="16" rx="8" fill="url(#slateGrad)"/>
+
+  <!-- Row 2: Standard VoIP -->
+  <text x="58" y="264" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Standard VoIP / Opus</text>
+  <text x="602" y="264" text-anchor="end" fill="#FDA4AF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">32.0 kbps · ~28.8 MB/hr</text>
+  <rect x="58" y="274" width="544" height="16" rx="8" fill="#172338"/>
+  <rect x="58" y="274" width="272" height="16" rx="8" fill="url(#roseGrad)"/>
+  <text x="342" y="286" fill="#FB7185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Stalls &amp; drops words at 20%+ loss</text>
+
+  <!-- Row 3: UltraLow Voice -->
+  <text x="58" y="324" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">UltraLow Voice (On-Device E2EE)</text>
+  <text x="602" y="324" text-anchor="end" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700">2.88 kbps · &lt; 3.0 MB/hr</text>
+  <rect x="58" y="334" width="544" height="20" rx="10" fill="#132638" stroke="#10B981" stroke-opacity="0.35" stroke-width="1"/>
+  <rect x="58" y="334" width="26" height="20" rx="10" fill="url(#accentGrad)"/>
+  <text x="96" y="348" fill="#6EE7B7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">10x less bandwidth · Clear under 23.5% burst packet loss</text>
+
+  <!-- Footnote inside left chart -->
+  <line x1="58" y1="370" x2="602" y2="370" stroke="#1E2F4A" stroke-width="1"/>
+  <text x="58" y="390" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Full-duplex payloads incl. framing &amp; AEAD overhead. Hear live A/B audio below.</text>
+
+  <!-- Right 2x2 Metric Cards -->
+  <!-- Card 1 -->
+  <rect x="644" y="142" width="212" height="124" rx="16" fill="#0D1626" stroke="#1E304B" stroke-width="1.2"/>
+  <text x="664" y="169" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.6">DATA EFFICIENCY</text>
+  <text x="664" y="207" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="800">&lt; 3 MB/hr</text>
+  <text x="664" y="232" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">35+ hours of two-way calls</text>
+  <text x="664" y="249" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">from a single 100 MB cap</text>
+
+  <!-- Card 2 -->
+  <rect x="872" y="142" width="212" height="124" rx="16" fill="#0D1626" stroke="#1E304B" stroke-width="1.2"/>
+  <text x="892" y="169" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.6">PACKET LOSS SURVIVAL</text>
+  <text x="892" y="207" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="800">23.5% Loss</text>
+  <text x="892" y="232" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">In-band coarse redundancy</text>
+  <text x="892" y="249" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">preserves addresses &amp; digits</text>
+
+  <!-- Card 3 -->
+  <rect x="644" y="280" width="212" height="124" rx="16" fill="#0D1626" stroke="#1E304B" stroke-width="1.2"/>
+  <text x="664" y="307" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.6">OFF-GRID MODE</text>
+  <text x="664" y="345" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="800">0 SIM · 0 Net</text>
+  <text x="664" y="370" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">Bluetooth &amp; local wireless</text>
+  <text x="664" y="387" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">voice + lock-screen drops</text>
+
+  <!-- Card 4 -->
+  <rect x="872" y="280" width="212" height="124" rx="16" fill="#0D1626" stroke="#1E304B" stroke-width="1.2"/>
+  <text x="892" y="307" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.6">CRYPTOGRAPHY</text>
+  <text x="892" y="345" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="800">X25519 AEAD</text>
+  <text x="892" y="370" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">ChaCha20-Poly1305 E2EE</text>
+  <text x="892" y="387" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">zero accounts, zero logs</text>
+</svg>
